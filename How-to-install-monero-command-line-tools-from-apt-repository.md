@@ -25,7 +25,7 @@ Users should first edit the config file to set the location of 'data-dir' and ot
 1. install package "unattended-upgrades"  
 `sudo apt install unattended-upgrades`  
 2. add the repo to unattended-upgrades config file  
-`sudo sed -i '/^Unattended-Upgrade::Origins-Pattern/a \ \ \ \ \ \ \ \ "o=monerobox,n=stretch,l=monerobox,c=monerobox,b=armhf";' /etc/apt/apt.conf.d/50unattended-upgrades`  
+`sudo sed -i '/^Unattended-Upgrade::Origins-Pattern/a \ \ \ \ \ \ \ \ "o=monerobox,n=stretch,l=monerobox,c=monerobox";' /etc/apt/apt.conf.d/50unattended-upgrades`  
 
 # To make a deb package by yourself  
 1. clone this github repo  
