@@ -12,6 +12,7 @@ A apt repository has been set up at http://apt-repo.hcwong.me/. Users can use co
 
 The package includes monero binary files, a system service file and a config file at /etc/monerod.conf.  
 Users should first edit the config file to set the location of 'data-dir' and other parameters.  
+**WARNING**: monero daemon will be started after installation and automatic start on boot is enabled.
 
 # To start / stop monerd daemon
 `sudo systemctl start monerod.service`  
@@ -21,11 +22,15 @@ Users should first edit the config file to set the location of 'data-dir' and ot
 `sudo systemctl enable monerod.service`  
 `sudo systemctl disable monerod.service`  
 
+***
+
 # To enable automatic update
 1. install package "unattended-upgrades"  
 `sudo apt install unattended-upgrades`  
 2. add the repo to unattended-upgrades config file  
 `sudo sed -i '/^Unattended-Upgrade::Origins-Pattern/a \ \ \ \ \ \ \ \ "o=monerobox,n=stretch,l=monerobox,c=monerobox";' /etc/apt/apt.conf.d/50unattended-upgrades`  
+
+***
 
 # To make a deb package by yourself  
 1. clone this github repo  
