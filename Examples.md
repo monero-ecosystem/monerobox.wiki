@@ -1,4 +1,11 @@
-# connect to monerbox from monero GUI
+After monerobox finished syncing the blockchain, you can use it as a remote node and connect your clients to it.
+Monerobox uses the following default parameters:  
+IP:  IP assigned by router in local network, otherwise public IP or domain name of your router    
+RPC port: 18080 on monerobox, or the port you set in "Port Forwarding" of your router  
+RPC username: monero  
+RPC password: monerobox  
+
+# Monero GUI
 1. Click "Settings" in the menu bar on the left
 2. Click "Node" tab and then "Remote node"
 3. Fill in the details:
@@ -10,6 +17,6 @@
 5. Wait for synchronization to be finished and then you can use your wallet!
 [[/example_monerogui.png|Monero GUI]]
 
-# Cake wallet: use monerobox as remote node
+# Cake wallet
 
-# moneroj: use monerobox as remote node 
+# Moneroj walet
