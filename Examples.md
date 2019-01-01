@@ -18,6 +18,20 @@ RPC password: monerobox
 [[/example_monerogui.png|Monero GUI]]
 
 # Cake wallet
+To use your monerobox in Cake wallet:
+1. Click "Settings" and then "Daemon settings" in Cake wallet.
+2. Click the "+" buttion on the top right corner
+[[/example_cake_1.png|Cake wallet 1]]
+3. Fill in the information of your monerobox and then Click "Save"
+[[/example_cake_2.png|Cake wallet 2]]
+4. You will see monerobox is added and the light beside should be green as shown below
+[[/example_cake_3.png|Cake wallet 3]]
+5. Tap the box shown above and Cake wallet will ask if you want to change current node to your monerobox
+[[/example_cake_4.png|Cake wallet 4]]
+6. After clicking "Change" you will see Cake wallet is using your node as shown below
+[[/example_cake_5.png|Cake wallet 5]]
+
+You can also disable the "Auto switch node" so Cake wallet will always use your monerobox as remote node.
 
 # Monerujo walet
 To add your moneroxbox as a remote node in monerujo:
