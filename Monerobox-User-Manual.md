@@ -1,11 +1,23 @@
 ##### Table of Contents  
 [1. Introduction](#introduction)  
 [2. Set up your monerobox](#set_up_your_monerobox)  
+&nbsp;&nbsp;&nbsp;&nbsp;[2.1 Connecting the Cables](#connecting_the_cables)  
+&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Connecting to Monerobox web UI](#connecting_to_monerobox_web_ui)  
 [3. Monerobox web UI](#monerobox_web_ui)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3.1 Monitoring](#monitoring)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3.2 Administration](#administration)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3.4 Statistics](#statistics)  
 [4. Advanced administration](#advanced_administration)  
+&nbsp;&nbsp;&nbsp;&nbsp;[4.1 Shell in a box](#shellinabox)  
+&nbsp;&nbsp;&nbsp;&nbsp;[4.2 SSH](#ssh)  
 [5. Connecting from outside](#connecting_from_outside)  
-[6. Examples](#exmaples)  
-
+&nbsp;&nbsp;&nbsp;&nbsp;[5.1 Static IP](#static_ip)  
+&nbsp;&nbsp;&nbsp;&nbsp;[5.2 Port Forwarding](#port_forwarding)  
+&nbsp;&nbsp;&nbsp;&nbsp;[5.3 DDNS](#ddns)   
+[6. Examples](#examples)  
+&nbsp;&nbsp;&nbsp;&nbsp;[6.1 Monero GUI](#monerogui)  
+&nbsp;&nbsp;&nbsp;&nbsp;[6.2 Cake wallet](#cakewallet)  
+&nbsp;&nbsp;&nbsp;&nbsp;[6.3 Monerujo wallet](#monerujo)  
 
 <a name="introduction"/>
 
@@ -20,11 +32,16 @@ The user manual will also guide users through setting up routers for static IP, 
   
 <a name="set_up_your_monerobox"/>
 
-# 2. Set up your monerobox   
+# 2. Set up your monerobox  
+
+<a name="connecting_the_cables"/>
+ 
 ## 2.1 Connecting the cables
 SSD cable  
 Network cable  
 Power cable  
+  
+<a name="connecting_to_monerobox_web_ui"/>
 
 ## 2.2 Connecting to Menerobox web UI
 The web UI can be access by:  
@@ -43,7 +60,9 @@ Here is an example of using APP [Network Analyzer](https://play.google.com/store
   
 <a name="monerobox_web_ui"/>
   
-# 3. Monerobox Web UI
+# 3. Monerobox Web UI  
+<a name="monitoring"/>
+
 ## 3.1 Monitoring
 The web UI can be used to monitor both monero daemon and system status.
 The following system metrics are shown on the monerobox system status page:
@@ -73,6 +92,8 @@ On "Monero daemon" status page, users can find the following infomation:
 [[/mon_monerod_1.png|Monitoring monerod 1]]
 [[/mon_monerod_2.png|Monitoring monerod 2]]
 
+  
+<a name="administration"/>
 
 ## 3.2 Administration
 The Admin page provides some simple adminstration function for monero daemon service and the system.  
@@ -95,6 +116,8 @@ For system level control, UI provides the following functionalities:
 * Reboot monerobox  
 
 [[/admin_system.png|Admin system]]
+  
+<a name="statistics"/>
 
 ## 3.3 Statistics
 The Statistics page of the web UI provides some historical system metrics:
@@ -111,7 +134,9 @@ The Statistics page of the web UI provides some historical system metrics:
 <a name="advanced_administration"/>
 
 # 4. Advanced administration
-Monerobox comes with a default user "rock64" with password "rock64". This user runs all the services and with sudo privilege.
+Monerobox comes with a default user "rock64" with password "rock64". This user runs all the services and with sudo privilege.  
+
+<a name="shellinabox"/>
 
 ## 4.1 Shell In A Box
 Shell In A Box is a web server that export command line tools to a web based terminal emulator. This emulator is accessible to any JavaScript and CSS enabled web browser and does not require any additional browser plugins. Users can use it as a web based "Putty".
@@ -127,18 +152,26 @@ Finally the "Confirm Security Exception" button.
 Now you can login with the credential mentioned above.
 [[/shellinabox_4.png|login]]
 Try to run "top" command.
-[[/shellinabox_5.png|top]]
+[[/shellinabox_5.png|top]]  
+
+<a name="ssh"/>
 
 ## 4.2 SSH
 For users who do not like Shellinabox or prefer SSH, they can use Putty on windows or command line terminal on Linux or MacOS to connect to monerobox.  
 Linux and MacOS user can use command "ssh monerobox.local" to SSH to monerobox.  
 Windows users must use tools such as "Putty".   
   
+<a name="connecting_from_outside"/>
+
+# 5. Connecting from outside
+  
 When you are accessing your monerobox with private IP like 192.168.xxx.xxx or monerobox.local, you are on the same network as your monerobox at home. But when you are outside, say at a merchant who accepts XMR as payment and you want to pay with Cake wallet which uses your monerobox(at home and behind your router) as remote node, you need to configure Cake wallet to connect to the public IP of router.This chapter will introduce methods to allow you to use your monerobox as a remote node even when you are outside on mobile network or wifi of a shopping mall.  
 The objective is to setup a link like this:  
 Your mobile phone using mobile carrier netowrk  => Your router => monerobox  
 
-# static IP
+<a name="static_ip"/>
+
+## 5.1 static IP
 Routers by default dynamically assign IP addresses to devices connected to it.  
 Your monerobox possibly has different IP addresses every day or every week.  
 It is better to have a fixed IP especially when using port forwarding.  
@@ -150,9 +183,11 @@ Here is an example of my router.
 3. Go to section "Manual Assignment" and check the "yes" button.  
 4. Go to section "Manually Assigned IP around the DHCP list", type monerobox's MAC address (can be found in the monitoring UI) in the field of "Client Name (MAC Address)" and the IP address you want in the field of "IP Address" and click the Add button.  
 5. Scroll to the bottom of the page and click "Apply" button.  
-[[/static_ip.png|static IP]]
+[[/static_ip.png|static IP]]  
 
-# port forward for remote node  
+<a name="port_forwarding"/>
+
+## 5.2 port forward for remote node  
 Monero uses port 18081 for RPC which is used for remote node of GUI and mobile wallets.  
 When you are inside your home network, you can access it with private IP of monerbox.  
 But when you are outside your home network, you need to setup port forwarding on your router which has a public IP.  
@@ -171,7 +206,9 @@ Protocol: TCP
 5. Click the Add button and then scroll down to the bottom of the page and click "Apply" button.  
 [[/port_forwarding.png|port forwarding]]  
 
-# DDNS
+<a name="ddns"/>
+
+## 5.3 DDNS
 DDNS provides a domain name to IP mapping so that you wont need to remember your IP address which may change from time to time. There are many companies such as no-ip.com provide DDNS service.  
 Here is an example of configuring DDNS with an account from no-ip.com:  
 1. Login to your router at http://192.168.1.1, IP of router is usually 192.168.1.1 but it can be different, it is up on your network configuration.  
@@ -180,3 +217,59 @@ Here is an example of configuring DDNS with an account from no-ip.com:
 4. Choose the Server (the company providing DDNS service) and then fill in hostname(DDNS domain name), username and password
 5. Click "Apply" button
 [[/ddns.png|DDNS]]    
+  
+<a name="examples"/>
+
+# 6. Examples
+  
+After monerobox finished syncing the blockchain, you can use it as a remote node and connect your clients to it.
+Monerobox uses the following default parameters:  
+IP / Hostname:  IP assigned by router in local network, otherwise public IP or domain name of your router    
+RPC port: 18080 on monerobox, or the port you set in "Port Forwarding" of your router  
+RPC username: monero  
+RPC password: monerobox  
+
+<a name="monerogui"/>
+
+## 6.1 Monero GUI
+1. Click "Settings" in the menu bar on the left
+2. Click "Node" tab and then "Remote node"
+3. Fill in the details:
+* Address: private IP if your PC and monerobox are in the same network, public IP / DDNS of your router otherwise.
+* Port: 18081 in the same network otherwise the port you set in "Port Forwarding" on your router
+* Username: monero
+* Password: monerobox
+4. Click "Connect" button
+5. Wait for synchronization to be finished and then you can use your wallet!
+[[/example_monerogui.png|Monero GUI]]  0
+
+<a name="cakewallet"/>
+
+## 6.2 Cake wallet
+To use your monerobox in Cake wallet:
+1. Click "Settings" and then "Daemon settings" in Cake wallet.
+2. Click the "+" buttion on the top right corner
+[[/example_cake_1.png|Cake wallet 1]]
+3. Fill in the information of your monerobox and then Click "Save"
+[[/example_cake_2.png|Cake wallet 2]]
+4. You will see monerobox is added and the light beside should be green as shown below
+[[/example_cake_3.png|Cake wallet 3]]
+5. Tap the box shown above and Cake wallet will ask if you want to change current node to your monerobox
+[[/example_cake_4.png|Cake wallet 4]]
+6. After clicking "Change" you will see Cake wallet is using your node as shown below
+[[/example_cake_5.png|Cake wallet 5]]
+
+You can also disable the "Auto switch node" so Cake wallet will always use your monerobox as remote node.  
+
+<a name="monerujo"/>
+
+## 6.3 Monerujo walet
+To add your moneroxbox as a remote node in monerujo:
+1. Click the search icon at the top right corner
+2. Click the "Add Node" button at the bottom right corner
+[[/example_monerujo_1.png|Monerujo 1]]
+3. Fill in the information according to your monerobox
+[[/example_monerujo_2.png|Monerujo 2]]
+4. Click the TEST button to test the connection and then Click "OK" button.
+5. You should see the following when Monerujo is using your node.
+[[/example_monerujo_3.png|Monerujo 3]]
