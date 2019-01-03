@@ -30,6 +30,11 @@ Monerobox is designed to be easy to use and friendly to beginners. Monitoring an
   
 The user manual will also guide users through setting up routers for static IP, port forwarding and DDNS which will enable user to connect to their monerobox when they are outside of their home network. So that they can paid at a merchant that accept XMR with their mobile wallet that use monerobox as remote daemon.
   
+Monerobox is developed based many other open-source software including:  
+* [Monero CLI tools by Monero project](https://github.com/monero-project/monero)
+* [RPI-Monitor by Xavier Berger](https://github.com/XavierBerger/RPi-Monitor)
+* [Rock64 Linux by ayufan](https://github.com/ayufan-rock64/linux-build)
+
 <a name="set_up_your_monerobox"/>
 
 # 2. Set up your monerobox  
