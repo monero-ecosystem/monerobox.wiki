@@ -41,10 +41,28 @@ Monerobox is developed based many other open-source software including:
 
 <a name="connecting_the_cables"/>
  
-## 2.1 Connecting the cables
-SSD cable  
-Network cable  
-Power cable  
+## 2.1 Connecting the cables  
+Monerobox box has the following ports at the front side:
+1. Ethernet port x 1  
+2. USB 2.0 port x 2  
+3. USB 3.0 port x 1  
+[[/case_2.png|Case 2]]  
+
+There are 4 ports at the left side:  
+1. Power port  
+2. HDMI port  
+3. Audio port  
+4. A hole with a SSD to USB 3.0 cable  
+[[/case_1.png|Case 1]]
+
+Users have to connect the following 3 cables to start monerobox:  
+1. Connect the SSD to USB cable(from the hole at left side) to USB 3.0 port  
+2. Connect the Ethernet cable from your router to Ethernet port  
+3. Connect the Power port  
+[[/case_3.png|Case 3]]  
+
+After connecting the 3 cables as shown above, plug the power supply into the wall socket and monerobox will start.
+Wait for about 2 minutes for monerobox to start up and then you can access the web UI as described in the next section.  
   
 <a name="connecting_to_monerobox_web_ui"/>
 
@@ -55,7 +73,8 @@ The web UI can be access by:
 2. If you cannot access it with the above mDNS domain name, then you have to find out the IP address of monerobox to access it. The IP can be found on the admin interface of your router or by using a network scanner software.
 
 Here is an example of using APP [Network Analyzer](https://play.google.com/store/apps/details?id=net.techet.netanalyzerlite.an&hl=en) on Android device to find out the IP address:
-1. Install the App [Network Analyzer](https://play.google.com/store/apps/details?id=net.techet.netanalyzerlite.an&hl=en)
+1. Install the App [Network Analyzer](https://play.google.com/store/apps/details?id=net.techet.netanalyzerlite.an&hl=en)  
+[[/android_app_qrcode.png|Android app QR code]]
 2. Open the App, click the Menu and then "LAN Scan"
 [[/network_scanner_1.jpeg|Network Scanner 1]]
 3. Click the "Scan" button to start scanning
