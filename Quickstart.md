@@ -1,1 +1,1 @@
-[Quickstart](files/Quickstart.pdf "Quickstart")
+Quickstart PDF file can be download [here](files/Quickstart.pdf "Quickstart pdf")
