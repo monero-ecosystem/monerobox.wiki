@@ -8,8 +8,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[3.2 Administration](#administration)  
 &nbsp;&nbsp;&nbsp;&nbsp;[3.4 Statistics](#statistics)  
 [4. Advanced administration](#advanced_administration)  
-&nbsp;&nbsp;&nbsp;&nbsp;[4.1 Shell in a box](#shellinabox)  
-&nbsp;&nbsp;&nbsp;&nbsp;[4.2 SSH](#ssh)  
+&nbsp;&nbsp;&nbsp;&nbsp;[4.1 SSH](#ssh)  
 [5. Connecting from outside](#connecting_from_outside)  
 &nbsp;&nbsp;&nbsp;&nbsp;[5.1 Static IP](#static_ip)  
 &nbsp;&nbsp;&nbsp;&nbsp;[5.2 Port Forwarding](#port_forwarding)  
@@ -33,7 +32,8 @@ The user manual will also guide users through setting up routers for static IP, 
 Monerobox is developed based many other open-source software including:  
 * [Monero CLI tools by Monero project](https://github.com/monero-project/monero)
 * [RPI-Monitor by Xavier Berger](https://github.com/XavierBerger/RPi-Monitor)
-* [Rock64 Linux by ayufan](https://github.com/ayufan-rock64/linux-build)
+* [Rock64 Linux by ayufan](https://github.com/ayufan-rock64/linux-build) 
+* [Armbian](https://www.armbian.com/)
 
 <a name="set_up_your_monerobox"/>
 
@@ -96,7 +96,6 @@ The following system metrics are shown on the monerobox system status page:
 * CPU Temperature
 * Memory usage
 * Swap usage
-* SD card usage
 * SSD usage
 * Network: IP, MAC address, sent and received data volume
 [[/mon_system_1.png|Monitoring system 1]]
@@ -127,17 +126,15 @@ Please wait for another 10 seconds after seeing response from the server and the
 
 
 From the admin UI, users can 
-* Start monero daemon
-* Stop monero daemon
-* Restart monero daemon
-* Enable monero daemon service (Enable starting monero daemon at boot)
-* Disable monero daemon service (Disable starting monero daemon at boot)
+* Start monero service
+* Stop monero service
+
 * Delete blockchain and resync (When database is corrupted) 
 [[/admin_monerod.png|Admin monerod]]
 
 For system level control, UI provides the following functionalities:
 * Shutdown monerobox
-* Reboot monerobox  
+
 
 [[/admin_system.png|Admin system]]
   
@@ -148,7 +145,6 @@ The Statistics page of the web UI provides some historical system metrics:
 * system uptime
 * CPU loads
 * CPU temperature
-* SD card usage
 * SSD usage
 * Network usage
 
@@ -159,29 +155,10 @@ The Statistics page of the web UI provides some historical system metrics:
 
 # 4. Advanced administration
 Monerobox comes with a default user "rock64" with password "rock64". This user runs all the services and with sudo privilege.  
-
-<a name="shellinabox"/>
-
-## 4.1 Shell In A Box
-Shell In A Box is a web server that export command line tools to a web based terminal emulator. This emulator is accessible to any JavaScript and CSS enabled web browser and does not require any additional browser plugins. Users can use it as a web based "Putty".
-
-Shellinabox is installed on monerobox and can be accessed at "https://monerobox.local:4200".   
-Shellinabox uses a self-signed SSL cert and your browser may give you a warning like below:  
-Users must accept the cert to use shellinabox by clicking the "Advanced" button.  
-[[/shellinabox_1.png|Self-signed cert]]
-And then click "Add Exception" button.
-[[/shellinabox_2.png|Click "Add Exception" button]]
-Finally the "Confirm Security Exception" button.
-[[/shellinabox_3.png|Click "Confirm Security Exception" button]]
-Now you can login with the credential mentioned above.
-[[/shellinabox_4.png|login]]
-Try to run "top" command.
-[[/shellinabox_5.png|top]]  
-
 <a name="ssh"/>
 
-## 4.2 SSH
-For users who do not like Shellinabox or prefer SSH, they can use Putty on windows or command line terminal on Linux or MacOS to connect to monerobox.  
+## 4.1 SSH
+Users can use Putty on windows or command line terminal on Linux or MacOS to connect to monerobox.  
 Linux and MacOS user can use command "ssh monerobox.local" to SSH to monerobox.  
 Windows users must use tools such as "Putty".   
   
