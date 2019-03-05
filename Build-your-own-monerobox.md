@@ -7,11 +7,15 @@ To build your own Monerobox, the following hardware is required:
 * USB 3.0 to SATA convert to connect Rock64 and SSD  
 
 # Software
-Monerobox is based on ayufan's Rock64 Linux and assume booting from the SSD.
+Monerobox is based on Armbian Rock64 Linux and assume booting from the SSD.
 * To download armbian Rock64: https://www.armbian.com/rock64/  
 * To make Rock64 boot from USB 3.0 storage: https://github.com/ayufan-rock64/linux-build/blob/master/recipes/flash-spi.md
 
-After a clean Rock64 Linux is installed, checkout "container" branch of monerobox repo:  
+After a clean Armbian Linux is installed, you can ssh to it with user "root" and password "1234".
+You will then be asked to change the password for root and to create a new user.
+Please create a user named "rock64".
+
+login with user "rock64" and checkout "container" branch of monerobox repo:  
 `git clone https://github.com/Jasonhcwong/monerobox.git && cd monerobox && git checkout container`  
 and run the script to make the base image of monerobox:  
 `sudo ./base_image.sh`  
